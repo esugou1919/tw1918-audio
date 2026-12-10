@@ -46,7 +46,7 @@ jobs:
           temp = Path(os.environ["RUNNER_TEMP"])
           probe = json.loads((temp / "probe.json").read_text())
           log = (temp / "loudness.log").read_text()
-          loudness = json.loads(log[log.rindex("{"):])
+          loudness = json.JSONDecoder().raw_decode(log[log.rindex("{"):])[0]
           stream = probe["streams"][0]
           audio_format = probe["format"]
           size = int(audio_format["size"])
@@ -75,7 +75,7 @@ jobs:
           path.write_text(readme.rstrip() + "\n", encoding="utf-8")
           for f in files:
               print(f"{f.name} {f.stat().st_size} bytes")
-          print(f"FINAL {stats}, {peak:.2f} d`P")
+          print(f"FINAL {stats}, {peak:.2f} dBTP")
           PY
       - name: Commit the cue and credits to main
         shell: bash
@@ -86,3 +86,24 @@ jobs:
           git add -- audio/freikorps_voran.mp3 audio/README.md
           git commit -m 'Complete the 17-track soundtrack with a public-domain march'
           git push origin HEAD:main
+
+      - name: Verify the two CDN URLs against the committed audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          cdn='https://testingcf.jsdelivr.net/gh/esugou1919/tw1918-audio@main/audio/'
+          for file in freikorps_voran.mp3 spd_brueder.mp3; do
+            verified=false
+            for attempt in 1 2 3 4 5 6 7 8; do
+              code=$(curl --location --silent --show-error --max-time 20 \
+                --output "$RUNNER_TEMP/$file" --write-out '%{http_code}' "$cdn$file") || code=000
+              if [[ "$code" = 200 ]] && cmp -s "audio/$file" "$RUNNER_TEMP/$file"; then
+                echo "CDN $file HTTP $code, matches Git commit"
+                verified=true
+                break
+              fi
+              echo "CDN $file attempt $attempt HTTP $code"
+              sleep 8
+            done
+            "$verified"
+          done
