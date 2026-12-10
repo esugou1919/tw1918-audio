@@ -20,14 +20,15 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y ffmpeg
           fi
+          if ! command -v 7z && ! command -v 7zz; then sudo apt-get install -y p7zip-full; fi
           curl -fsSL --retry 2 https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o "$RUNNER_TEMP/yt-dlp"
           chmod +x "$RUNNER_TEMP/yt-dlp"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Download and verify each track
         run: |
           python3 -u - <<'PY'
-          TRACKS = [{"file":"weimar_berlin.mp3","page":"https://archive.org/details/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b","media":"https://archive.org/download/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b/Der%20eigensinnige%20Walzer%20-%20VOX-TANZ-ORCHESTER.mp3","ext":"mp3","credit":"VOX-Tanz-Orchester 同曲唱片，约 1922 年；经峰值控制","min":90},{"file":"crisis_kameraden.mp3","page":"https://www.odfinfo.de/Div/Lieder/ich-hatt-einen-Kameraden.htm","media":"https://www.odfinfo.de/Div/Lieder/Images/Ich-hatt-einen-Kameraden.mp3","ext":"mp3","credit":"ODF Mediathek 收录的传统版本","min":55},{"file":"ohl_preussens_gloria.mp3","page":"https://www.odfinfo.de/Div/Lieder/Preussens-Gloria.htm","media":"https://www.odfinfo.de/Div/Lieder/Images/Preussens-Gloria.mp3","ext":"mp3","credit":"ODF Mediathek 收录的进行曲版本","min":55}]
-          import concurrent.futures, json, math, pathlib, re, shutil, subprocess, tempfile
+          TRACKS = [{"file":"uspd_feind.mp3","page":"https://zerosounds.blogspot.com/2017/08/ernst-busch-merkt-ihr-nischt-ernst.html","archive":"https://www.mediafire.com/file/8a79ro6f1ntjomx/ebmerktnisch.rar/file","media":"","ext":"","credit":"Ernst Busch，《Merkt ihr nischt》专辑第 13 轨","min":120}]
+          import concurrent.futures, html, json, math, pathlib, re, shutil, subprocess, tempfile
           
           def run(*args):
               return subprocess.check_output([str(a) for a in args], stderr=subprocess.STDOUT, text=True)
@@ -43,6 +44,30 @@ jobs:
               return json.loads(re.search(r'\{\s*"input_i"\s*:[^{}]+\}', output).group())
           
           def download(track, folder):
+              if track.get("archive"):
+                  page = run("curl", "-fsSL", "--connect-timeout", "12", "--max-time", "30", track["archive"])
+                  direct = re.search(r'https://download[0-9]+\.mediafire\.com/[^"\s<>]+/ebmerktnisch\.rar', page)
+                  if not direct:
+                      raise ValueError("MediaFire did not expose the archive download link")
+                  bundle = folder / "album.rar"
+                  run("curl", "-fsSL", "--connect-timeout", "15", "--max-time", "160", "--retry", "1",
+                      "-o", bundle, html.unescape(direct.group()))
+                  seven = shutil.which("7z") or shutil.which("7zz")
+                  if not seven:
+                      raise ValueError("No 7-Zip extractor available")
+                  listing = run(seven, "l", "-slt", bundle)
+                  audio = [line[7:] for line in listing.splitlines() if line.startswith("Path = ")
+                      and pathlib.Path(line[7:]).suffix.lower() in (".mp3",".flac",".wav",".m4a",".ogg")]
+                  matches = [path for path in audio if "schlimmste feind" in re.sub(r"[_-]", " ", path.lower())]
+                  if len(matches) != 1:
+                      matches = [path for path in audio if re.match(r"0?13(?:\D|$)", pathlib.Path(path.replace(chr(92),"/")).name)]
+                  if len(matches) != 1:
+                      raise ValueError("Could not identify the album's track 13 unambiguously")
+                  source = folder / ("source" + pathlib.Path(matches[0]).suffix.lower())
+                  with source.open("wb") as buffer:
+                      subprocess.run([seven, "e", "-so", "-y", "-p-", str(bundle), matches[0]],
+                          stdout=buffer, stderr=subprocess.PIPE, check=True)
+                  return source
               if track["media"]:
                   path = folder / ("source." + track["ext"])
                   run("curl", "-fsSL", "--connect-timeout", "12", "--max-time", "65", "--retry", "1",
@@ -79,24 +104,7 @@ jobs:
                   if abs(integrated + 16) <= 1 and peak <= -1.5:
                       break
               else:
-                  # The shellac waltz has unusually sharp transient peaks. Use bounded gain
-                  # and a short look-ahead limiter if the normalizing filter undershoots.
-                  if destination.name != "weimar_berlin.mp3":
-                      raise ValueError(f"post-encode loudness outside target: {integrated} LUFS, {peak} dBTP")
-                  initial = loudness(wav, cut + "loudnorm=I=-16:TP=-1.5:LRA=11")
-                  gain = -16 - float(initial["input_i"])
-                  for limit in (0.72, 0.65, 0.61, 0.55):
-                      filters = f"{cut}volume={gain:.2f}dB,alimiter=limit={limit}:level=false:attack=5:release=45:latency=true"
-                      run("ffmpeg", "-nostdin", "-hide_banner", "-y", "-i", wav, "-map", "0:a:0",
-                          "-map_metadata", "-1", "-map_chapters", "-1", "-af", filters, "-c:a",
-                          "libmp3lame", "-b:a", "128k", "-ar", "44100", "-ac", "2", result)
-                      measured = loudness(result, "loudnorm=I=-16:TP=-1.5:LRA=11")
-                      integrated, peak = float(measured["input_i"]), float(measured["input_tp"])
-                      if abs(integrated + 16) <= 1 and peak <= -1.5:
-                          break
-                      gain += -16 - integrated
-                  else:
-                      raise ValueError(f"waltz after limiting: {integrated} LUFS, {peak} dBTP")
+                  raise ValueError(f"post-encode loudness outside target: {integrated} LUFS, {peak} dBTP")
               media = probe(result)
               mp3 = media["streams"][0]
               nbytes = result.stat().st_size
@@ -159,18 +167,3 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified soundtrack audio'
             git push origin HEAD:refs/heads/main
           fi
-      - name: Check the player URL against the published bytes
-        if: always()
-        shell: bash
-        run: |
-          git fetch --no-tags origin main
-          git show FETCH_HEAD:audio/spd_brueder.mp3 > "$RUNNER_TEMP/repo.mp3"
-          for origin in testingcf.jsdelivr.net cdn.jsdelivr.net; do
-            url="https://$origin/gh/esugou1919/tw1918-audio@main/audio/spd_brueder.mp3"
-            code=$(curl -sSL --max-time 25 -o "$RUNNER_TEMP/cdn.mp3" -w '%{http_code}' "$url" || true)
-            if [ "$code" = 200 ] && cmp -s "$RUNNER_TEMP/repo.mp3" "$RUNNER_TEMP/cdn.mp3"; then
-              echo "PLAYER VERIFIED $origin HTTP $code and byte-identical"
-            else
-              echo "PLAYER FAILED $origin HTTP $code or mismatched bytes"
-            fi
-          done
