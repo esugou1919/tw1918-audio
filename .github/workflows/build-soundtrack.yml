@@ -20,15 +20,14 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y ffmpeg
           fi
-          sudo apt-get install -y fluidsynth fluid-soundfont-gm midicsv
-          curl -fsSL --retry 2 https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o "$RUNNER_TEMP/yt-dlp"
-          chmod +x "$RUNNER_TEMP/yt-dlp"
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/audio-venv"
+          "$RUNNER_TEMP/audio-venv/bin/pip" install 'yt-dlp[default,curl-cffi]'
+          echo "$RUNNER_TEMP/audio-venv/bin" >> "$GITHUB_PATH"
       - name: Download and verify each track
         run: |
           python3 -u - <<'PY'
-          TRACKS = [{"file":"weimar_berlin.mp3","page":"https://archive.org/details/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b","media":"https://archive.org/download/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b/Der%20eigensinnige%20Walzer%20-%20VOX-TANZ-ORCHESTER.mp3","ext":"mp3","credit":"VOX-Tanz-Orchester 同曲唱片，约 1922 年，抑制尖峰并统一响度","min":90},{"file":"ddp_hecker.mp3","page":"https://rollybrings.bandcamp.com/track/et-heckerleed","media":"","ext":"","credit":"Rolly Brings & Bänd，科隆方言版《Et Heckerleed》","min":65},{"file":"zentrum_glorie.mp3","page":"https://commons.wikimedia.org/wiki/File:Ein_Haus_voll_Glorie_schauet_weit_%C3%BCber_alle_Land.mid","media":"https://upload.wikimedia.org/wikipedia/commons/b/b3/Ein_Haus_voll_Glorie_schauet_weit_%C3%BCber_alle_Land.mid","ext":"mid","credit":"Mohr 曲，Peter Gerloff 编配","license":"[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)；MIDI 渲染为管风琴音色并作响度处理。","min":100}]
-          import concurrent.futures, csv, io, json, math, pathlib, re, shutil, subprocess, tempfile
+          TRACKS = [{"file":"freikorps_voran.mp3","page":"https://www.bilibili.com/video/BV1LF4m137W6/","media":"","ext":"","credit":"Karl Sternau 演唱，哔哩哔哩转载","min":60},{"file":"dnvp_flaggenlied.mp3","page":"https://www.bilibili.com/video/BV1sr4y1i7gD/","media":"","ext":"","credit":"《Unsere Marine》，哔哩哔哩转载","min":60}]
+          import concurrent.futures, json, math, pathlib, re, shutil, subprocess, tempfile
           
           def run(*args):
               return subprocess.check_output([str(a) for a in args], stderr=subprocess.STDOUT, text=True)
@@ -48,30 +47,10 @@ jobs:
                   path = folder / ("source." + track["ext"])
                   run("curl", "-fsSL", "--connect-timeout", "12", "--max-time", "65", "--retry", "1",
                       "-o", path, track["media"])
-                  if track["ext"] == "mid":
-                      rows = [list(map(str.strip, row)) for row in csv.reader(io.StringIO(run("midicsv", path))) if row]
-                      used = {(row[0],row[3]) for row in rows if len(row) > 3 and row[2].lower() == "note_on_c"}
-                      part = folder / "organ.csv"
-                      with part.open("w", newline="") as output:
-                          for row in rows:
-                              if row[2].lower() == "program_c":
-                                  row[4] = "19"
-                              # Preserve quoted MIDI text strings from the CSV format.
-                              output.write(", ".join(row) + "\n")
-                              if row[2].lower() == "start_track":
-                                  for number, channel in sorted(used):
-                                      if number == row[0]:
-                                          output.write(f"{number}, 0, Program_c, {channel}, 19\n")
-                      midi = folder / "organ.mid"
-                      run("csvmidi", part, midi)
-                      wav = folder / "organ.wav"
-                      run("fluidsynth", "-ni", "-r", "44100", "-F", wav, "-T", "wav",
-                          "/usr/share/sounds/sf2/FluidR3_GM.sf2", midi)
-                      return wav
                   return path
               result = run("yt-dlp", "--ignore-config", "--no-playlist", "--no-simulate", "--socket-timeout", "12",
                   "--retries", "0", "--extractor-retries", "0", "--js-runtimes", "node",
-                  "-f", "bestaudio/best", "-o", folder / "source.%(ext)s", "--print", "after_move:filepath",
+                  "--impersonate", "chrome", "-f", "bestaudio/best", "-o", folder / "source.%(ext)s", "--print", "after_move:filepath",
                   "--", track["page"])
               return pathlib.Path(result.splitlines()[-1])
           
@@ -86,7 +65,7 @@ jobs:
                   raise ValueError("no usable audio")
               cut = "atrim=duration=225,afade=t=out:st=218:d=7," if duration > 300 else ""
               result = folder / "encoded.mp3"
-              for ceiling in (() if destination.name == "weimar_berlin.mp3" else ("-1.9", "-2.6", "-3.3")):
+              for ceiling in ("-1.9", "-2.6", "-3.3"):
                   target = cut + f"loudnorm=I=-16:TP={ceiling}:LRA=11"
                   measured = loudness(wav, target)
                   actual = {"I": "input_i", "LRA": "input_lra", "TP": "input_tp", "thresh": "input_thresh"}
@@ -100,27 +79,7 @@ jobs:
                   if abs(integrated + 16) <= 1 and peak <= -1.5:
                       break
               else:
-                  # The shellac waltz has unusually sharp transient peaks. Use bounded gain
-                  # and a short look-ahead limiter if the normalizing filter undershoots.
-                  if destination.name != "weimar_berlin.mp3":
-                      raise ValueError(f"post-encode loudness outside target: {integrated} LUFS, {peak} dBTP")
-                  initial = loudness(wav, cut + "loudnorm=I=-16:TP=-1.5:LRA=11")
-                  gain = -14 - float(initial["input_i"])
-                  limit = 0.68
-                  for _ in range(7):
-                      filters = f"{cut}volume={gain:.2f}dB,alimiter=limit={limit}:level=false:attack=5:release=45:latency=true"
-                      run("ffmpeg", "-nostdin", "-hide_banner", "-y", "-i", wav, "-map", "0:a:0",
-                          "-map_metadata", "-1", "-map_chapters", "-1", "-af", filters, "-c:a",
-                          "libmp3lame", "-b:a", "128k", "-ar", "44100", "-ac", "2", result)
-                      measured = loudness(result, "loudnorm=I=-16:TP=-1.5:LRA=11")
-                      integrated, peak = float(measured["input_i"]), float(measured["input_tp"])
-                      if abs(integrated + 16) <= 1 and peak <= -1.5:
-                          break
-                      gain += -16 - integrated
-                      if peak > -1.5:
-                          limit *= 10 ** ((-1.8 - peak) / 20)
-                  else:
-                      raise ValueError(f"waltz after limiting: {integrated} LUFS, {peak} dBTP")
+                  raise ValueError(f"post-encode loudness outside target: {integrated} LUFS, {peak} dBTP")
               media = probe(result)
               mp3 = media["streams"][0]
               nbytes = result.stat().st_size
@@ -174,8 +133,7 @@ jobs:
               for i,line in enumerate(lines):
                   if line.startswith(prefix):
                       work = line.split("|")[2].strip()
-                      note = variant.get("license", "同曲目备用录音，已上传。")
-                      lines[i] = f"| {chr(96)}{variant['file']}{chr(96)} | {work} | [{variant['credit']}](<{variant['page']}>) | {note} |"
+                      lines[i] = f"| {chr(96)}{variant['file']}{chr(96)} | {work} | [{variant['credit']}](<{variant['page']}>) | 同曲目备用录音，已上传。 |"
                       break
           path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
@@ -184,18 +142,3 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified soundtrack audio'
             git push origin HEAD:refs/heads/main
           fi
-      - name: Check the player URL against the published bytes
-        if: always()
-        shell: bash
-        run: |
-          git fetch --no-tags origin main
-          git show FETCH_HEAD:audio/spd_brueder.mp3 > "$RUNNER_TEMP/repo.mp3"
-          for origin in testingcf.jsdelivr.net cdn.jsdelivr.net; do
-            url="https://$origin/gh/esugou1919/tw1918-audio@main/audio/spd_brueder.mp3"
-            code=$(curl -sSL --max-time 25 -o "$RUNNER_TEMP/cdn.mp3" -w '%{http_code}' "$url" || true)
-            if [ "$code" = 200 ] && cmp -s "$RUNNER_TEMP/repo.mp3" "$RUNNER_TEMP/cdn.mp3"; then
-              echo "PLAYER VERIFIED $origin HTTP $code and byte-identical"
-            else
-              echo "PLAYER FAILED $origin HTTP $code or mismatched bytes"
-            fi
-          done
