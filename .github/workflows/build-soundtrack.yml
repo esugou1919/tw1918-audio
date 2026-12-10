@@ -26,7 +26,7 @@ jobs:
       - name: Download and verify each track
         run: |
           python3 -u - <<'PY'
-          TRACKS = [{"file":"spd_brueder.mp3","page":"https://pdabern.ch/themen/kultur/lieder/","media":"https://pdabern.ch/wp-content/uploads/2018/06/Brueder_zur_Sonne_zur_Freiheit.mp3","ext":"mp3","credit":"PDA Bern 工人歌曲集","min":0},{"file":"spd_seit_an_seit.mp3","page":"https://walther-engel.de/lieder-saetze/wann-wir-schreiten-seit-an-seit-1-1914/","media":"https://walther-engel.de/wp-content/uploads/2023/05/Wann-wir-schreiten-0462.mp3","ext":"mp3","credit":"Walther Engel 工人歌曲资料页","min":0},{"file":"kpd_kampf.mp3","page":"https://pdabern.ch/themen/kultur/lieder/","media":"https://pdabern.ch/wp-content/uploads/2018/06/Auf_auf_zum_Kampf.mp3","ext":"mp3","credit":"PDA Bern 工人歌曲集","min":0},{"file":"freikorps_voran.mp3","page":"https://www.bilibili.com/video/BV1LF4m137W6/","media":"","ext":"","credit":"Karl Sternau 演唱，哔哩哔哩转载","min":0},{"file":"freikorps_turnei.mp3","page":"https://old.bitchute.com/video/31cZKCh44zYV/","media":"","ext":"","credit":"Dicker Hund 的 BitChute 上传版","min":0},{"file":"ddp_freiheit.mp3","page":"https://www.deutschland-lese.de/streifzuege/lieder/freiheitslieder/freiheit-die-ich-meine/","media":"https://www.deutschland-lese.de/media/freiheit__die_ich_meine_-_audio.mp3","ext":"mp3","credit":"Deutschland-Lese 的歌曲录音","min":0},{"file":"ddp_hecker.mp3","page":"https://www.zum.de/Faecher/G/BW/Landeskunde/rhein/geschichte/1848/heckerzug01.htm","media":"https://www.zum.de/Faecher/G/BW/Landeskunde/sounds/ra/hecker.ra","ext":"ra","credit":"ZUM 德国地区史教育资料","min":70},{"file":"zentrum_glorie.mp3","page":"https://katholisch.de/video/15716-gotteslobvideo-gl-478-ein-haus-voll-glorie-schauet","media":"","ext":"","credit":"katholisch.de 的 Gotteslobvideo 录音","min":0},{"file":"ohl_preussens_gloria.mp3","page":"https://www.bilibili.com/video/BV15nyUBuEJh/","media":"","ext":"","credit":"Carl Woitschach 管乐团录音，转载标为 1932 年","min":0},{"file":"crisis_kameraden.mp3","page":"https://www.muxiv.com/originals/cmv6r1fe900dbpn6w69qjhav2","media":"","ext":"","credit":"Carl Schlegel，Library of Congress National Jukebox","min":0},{"file":"weimar_berlin.mp3","page":"https://archive.org/details/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b","media":"https://archive.org/download/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b/Der%20eigensinnige%20Walzer%20-%20VOX-TANZ-ORCHESTER.mp3","ext":"mp3","credit":"VOX-Tanz-Orchester 同曲唱片，约 1922 年","min":0}]
+          TRACKS = [{"file":"weimar_berlin.mp3","page":"https://archive.org/details/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b","media":"https://archive.org/download/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b/Der%20eigensinnige%20Walzer%20-%20VOX-TANZ-ORCHESTER.mp3","ext":"mp3","credit":"VOX-Tanz-Orchester 同曲唱片，约 1922 年；经峰值控制","min":90},{"file":"crisis_kameraden.mp3","page":"https://www.odfinfo.de/Div/Lieder/ich-hatt-einen-Kameraden.htm","media":"https://www.odfinfo.de/Div/Lieder/Images/Ich-hatt-einen-Kameraden.mp3","ext":"mp3","credit":"ODF Mediathek 收录的传统版本","min":55},{"file":"ohl_preussens_gloria.mp3","page":"https://www.odfinfo.de/Div/Lieder/Preussens-Gloria.htm","media":"https://www.odfinfo.de/Div/Lieder/Images/Preussens-Gloria.mp3","ext":"mp3","credit":"ODF Mediathek 收录的进行曲版本","min":55}]
           import concurrent.futures, json, math, pathlib, re, shutil, subprocess, tempfile
           
           def run(*args):
@@ -79,7 +79,24 @@ jobs:
                   if abs(integrated + 16) <= 1 and peak <= -1.5:
                       break
               else:
-                  raise ValueError(f"post-encode loudness outside target: {integrated} LUFS, {peak} dBTP")
+                  # The shellac waltz has unusually sharp transient peaks. Use bounded gain
+                  # and a short look-ahead limiter if the normalizing filter undershoots.
+                  if destination.name != "weimar_berlin.mp3":
+                      raise ValueError(f"post-encode loudness outside target: {integrated} LUFS, {peak} dBTP")
+                  initial = loudness(wav, cut + "loudnorm=I=-16:TP=-1.5:LRA=11")
+                  gain = -16 - float(initial["input_i"])
+                  for limit in (0.72, 0.65, 0.61, 0.55):
+                      filters = f"{cut}volume={gain:.2f}dB,alimiter=limit={limit}:level=false:attack=5:release=45:latency=true"
+                      run("ffmpeg", "-nostdin", "-hide_banner", "-y", "-i", wav, "-map", "0:a:0",
+                          "-map_metadata", "-1", "-map_chapters", "-1", "-af", filters, "-c:a",
+                          "libmp3lame", "-b:a", "128k", "-ar", "44100", "-ac", "2", result)
+                      measured = loudness(result, "loudnorm=I=-16:TP=-1.5:LRA=11")
+                      integrated, peak = float(measured["input_i"]), float(measured["input_tp"])
+                      if abs(integrated + 16) <= 1 and peak <= -1.5:
+                          break
+                      gain += -16 - integrated
+                  else:
+                      raise ValueError(f"waltz after limiting: {integrated} LUFS, {peak} dBTP")
               media = probe(result)
               mp3 = media["streams"][0]
               nbytes = result.stat().st_size
@@ -142,3 +159,18 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified soundtrack audio'
             git push origin HEAD:refs/heads/main
           fi
+      - name: Check the player URL against the published bytes
+        if: always()
+        shell: bash
+        run: |
+          git fetch --no-tags origin main
+          git show FETCH_HEAD:audio/spd_brueder.mp3 > "$RUNNER_TEMP/repo.mp3"
+          for origin in testingcf.jsdelivr.net cdn.jsdelivr.net; do
+            url="https://$origin/gh/esugou1919/tw1918-audio@main/audio/spd_brueder.mp3"
+            code=$(curl -sSL --max-time 25 -o "$RUNNER_TEMP/cdn.mp3" -w '%{http_code}' "$url" || true)
+            if [ "$code" = 200 ] && cmp -s "$RUNNER_TEMP/repo.mp3" "$RUNNER_TEMP/cdn.mp3"; then
+              echo "PLAYER VERIFIED $origin HTTP $code and byte-identical"
+            else
+              echo "PLAYER FAILED $origin HTTP $code or mismatched bytes"
+            fi
+          done
