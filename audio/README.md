@@ -12,7 +12,7 @@
 | `uspd_feind.mp3` | Der schlimmste Feind | [Ernst Busch，《Merkt ihr nischt》专辑第 13 轨](<https://zerosounds.blogspot.com/2017/08/ernst-busch-merkt-ihr-nischt-ernst.html>) | 同曲目备用录音，已上传。 | 2:39 · 2.55 MB · -16.38 LUFS |
 | `kpd_kampf.mp3` | Auf, auf zum Kampf! | [PDA Bern 工人歌曲集](<https://pdabern.ch/themen/kultur/lieder/>) | 同曲目备用录音，已上传。 | 3:49 · 3.66 MB · -16.46 LUFS |
 | `kpd_internationale.mp3` | Die Internationale (German) | [Choir, unidentified by Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Internationale-de.ogg>) | The Commons public-domain note covers the melody; recording rights are unspecified. | 3:40 · 3.52 MB · -16.43 LUFS |
-| `freikorps_voran.mp3` | Freikorps Voran Marschversion | [Karl Sternau](<https://www.youtube.com/watch?v=aNMtFyrweEM>) | 2023 release, ℗ Karl Sternau. Period circulation is unverified. | 待上传 |
+| `freikorps_voran.mp3` | Freikorps Voran Marschversion | [Karl Sternau](<https://www.youtube.com/watch?v=aNMtFyrweEM>) | 2023 年发行，℗ Karl Sternau。已从署名为 Karl Sternau 的完整转载获取本地音轨。 | 本地已转码；公开分发授权待确认 |
 | `freikorps_turnei.mp3` | Wir traben ins rote Turnei | [Dicker Hund 的 BitChute 上传版](<https://old.bitchute.com/video/31cZKCh44zYV/>) | 同曲目备用录音，已上传。 | 1:16 · 1.22 MB · -16.45 LUFS |
 | `ddp_freiheit.mp3` | Freiheit, die ich meine | [Deutschland-Lese 的歌曲录音](<https://www.deutschland-lese.de/streifzuege/lieder/freiheitslieder/freiheit-die-ich-meine/>) | 同曲目备用录音，已上传。 | 0:40 · 0.63 MB · -16.44 LUFS |
 | `ddp_hecker.mp3` | Heckerlied | [Rolly Brings & Bänd，科隆方言版《Et Heckerleed》](<https://rollybrings.bandcamp.com/track/et-heckerleed>) | 同曲目备用录音，已上传。 | 4:23 · 4.21 MB · -16.39 LUFS |
@@ -30,4 +30,4 @@
 
 [旗歌器乐版 CDN](https://testingcf.jsdelivr.net/gh/esugou1919/tw1918-audio@main/audio/dnvp_flaggenlied.mp3) 已返回 HTTP 200，并与仓库文件逐字节一致。
 
-待上传 `freikorps_voran.mp3`。
+`freikorps_voran.mp3` 的本地文件已验收为 2:32、2.44 MB、-16.45 LUFS。公开仓库的上传状态为待确认授权。
