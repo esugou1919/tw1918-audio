@@ -19,7 +19,7 @@
 | `dvp_hohenfriedberger.mp3` | Der Hohenfriedberger Marsch | [Großes Blas-Orchester / Carl Woitschach; Internet Archive](<https://archive.org/details/78_der-hohenfriedberger-marsch_groes-blas-orchester-carl-woitschach-friedrich-der-gro_gbia7023579b>) | 78 rpm transfer, matrix 23993. | 2:39 · 2.55 MB · -16.63 LUFS |
 | `zentrum_glorie.mp3` | Ein Haus voll Glorie schauet (GL 478) | [Mohr 曲，Peter Gerloff 编配](<https://commons.wikimedia.org/wiki/File:Ein_Haus_voll_Glorie_schauet_weit_%C3%BCber_alle_Land.mid>) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)；MIDI 渲染为管风琴音色并作响度处理。 | 2:09 · 2.07 MB · -16.45 LUFS |
 | `zentrum_grosser_gott.mp3` | Großer Gott, wir loben dich | [Manhattan Quartet; Internet Archive](<https://archive.org/details/78_grosser-gott-wir-loben-dich-holy-god-we-praise-thy-name_manhattan-quartet-john_gbia0180296b>) | Edison 57021-R, 1925. | 4:04 · 3.90 MB · -16.84 LUFS |
-| `dnvp_flaggenlied.mp3` | Stolz weht die Flagge Schwarz-Weiß-Rot | [U.S. Marine Band《Unsere Marine》，John R. Bourgeois 指挥（1992）](<https://commons.wikimedia.org/wiki/File:Thiele%27s_%22Unsere_Marine%22_performed_by_%22The_President%27s_Own%22_U.S._Marine_Band.oga>) | Richard Thiele 1883 年的进行曲，含旗歌旋律。1992 年管乐器乐录音，Wikimedia Commons 标注为公有领域。 | 已验收 |
+| `dnvp_flaggenlied.mp3` | Stolz weht die Flagge Schwarz-Weiß-Rot | [U.S. Marine Band《Unsere Marine》，John R. Bourgeois 指挥（1992）](<https://commons.wikimedia.org/wiki/File:Thiele%27s_%22Unsere_Marine%22_performed_by_%22The_President%27s_Own%22_U.S._Marine_Band.oga>) | Richard Thiele 1883 年的进行曲，含旗歌旋律。1992 年管乐器乐录音，Wikimedia Commons 标注为公有领域。 | 2:15 · 2.16 MB · -16.37 LUFS |
 | `dnvp_heil_dir.mp3` | Heil dir im Siegerkranz | [The Houndsworth (Wikimedia Commons upload)](<https://commons.wikimedia.org/wiki/File:Heil_dir_im_Siegerkranz_(Historische_Aufnahme_Oktober_1901).oga>) | Dated October 1901 on the file page. | 3:08 · 3.00 MB · -16.45 LUFS |
 | `ohl_preussens_gloria.mp3` | Preußens Gloria | [ODF Mediathek 收录的进行曲版本](<https://www.odfinfo.de/Div/Lieder/Preussens-Gloria.htm>) | 同曲目备用录音，已上传。 | 2:49 · 2.70 MB · -16.41 LUFS |
 | `crisis_kameraden.mp3` | Ich hatt' einen Kameraden | [ODF Mediathek 收录的传统版本](<https://www.odfinfo.de/Div/Lieder/ich-hatt-einen-Kameraden.htm>) | 同曲目备用录音，已上传。 | 3:01 · 2.89 MB · -16.67 LUFS |
@@ -27,5 +27,7 @@
 
 播放器地址为 `github:esugou1919/tw1918-audio@main/audio/`。[测试曲的 CDN 地址](https://testingcf.jsdelivr.net/gh/esugou1919/tw1918-audio@main/audio/spd_brueder.mp3) 已返回 HTTP 200，内容与仓库内 MP3 逐字节一致。
 
+
+[旗歌器乐版 CDN](https://testingcf.jsdelivr.net/gh/esugou1919/tw1918-audio@main/audio/dnvp_flaggenlied.mp3) 已返回 HTTP 200，并与仓库文件逐字节一致。
 
 待上传 `freikorps_voran.mp3`。
