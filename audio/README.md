@@ -1,6 +1,6 @@
 # 德国十一月革命互动项目配乐
 
-已上传并通过转码检查的曲目共 12 / 17 首。下表记录录音版本和来源。
+已上传并通过转码检查的曲目共 15 / 17 首。下表记录录音版本和来源。
 
 成品为 MP3、128 kbps、44.1 kHz、双声道，响度目标为 −16 LUFS。
 来源链接用于标明录音版本。具体录音的分发权限以权利人授权为准。
@@ -15,12 +15,12 @@
 | `freikorps_voran.mp3` | Freikorps Voran Marschversion | [Karl Sternau](<https://www.youtube.com/watch?v=aNMtFyrweEM>) | 2023 release, ℗ Karl Sternau. Period circulation is unverified. |
 | `freikorps_turnei.mp3` | Wir traben ins rote Turnei | [Dicker Hund 的 BitChute 上传版](<https://old.bitchute.com/video/31cZKCh44zYV/>) | 同曲目备用录音，已上传。 |
 | `ddp_freiheit.mp3` | Freiheit, die ich meine | [Deutschland-Lese 的歌曲录音](<https://www.deutschland-lese.de/streifzuege/lieder/freiheitslieder/freiheit-die-ich-meine/>) | 同曲目备用录音，已上传。 |
-| `ddp_hecker.mp3` | Heckerlied | [Friedrich Hecker ,Lieder der Revolution (upload)](<https://www.youtube.com/watch?v=nAwRthnvOwU>) | Traditional rendition with the opening Wenn die Leute fragen. |
+| `ddp_hecker.mp3` | Heckerlied | [Rolly Brings & Bänd，科隆方言版《Et Heckerleed》](<https://rollybrings.bandcamp.com/track/et-heckerleed>) | 同曲目备用录音，已上传。 |
 | `dvp_hohenfriedberger.mp3` | Der Hohenfriedberger Marsch | [Großes Blas-Orchester / Carl Woitschach; Internet Archive](<https://archive.org/details/78_der-hohenfriedberger-marsch_groes-blas-orchester-carl-woitschach-friedrich-der-gro_gbia7023579b>) | 78 rpm transfer, matrix 23993. |
-| `zentrum_glorie.mp3` | Ein Haus voll Glorie schauet (GL 478) | [Organ music and more from Dinkelsbühl (Germany)](<https://www.youtube.com/watch?v=RiD_m7AbVR4>) | Organ accompaniment with lyrics displayed in the video. |
+| `zentrum_glorie.mp3` | Ein Haus voll Glorie schauet (GL 478) | [Mohr 曲，Peter Gerloff 编配](<https://commons.wikimedia.org/wiki/File:Ein_Haus_voll_Glorie_schauet_weit_%C3%BCber_alle_Land.mid>) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)；MIDI 渲染为管风琴音色并作响度处理。 |
 | `zentrum_grosser_gott.mp3` | Großer Gott, wir loben dich | [Manhattan Quartet; Internet Archive](<https://archive.org/details/78_grosser-gott-wir-loben-dich-holy-god-we-praise-thy-name_manhattan-quartet-john_gbia0180296b>) | Edison 57021-R, 1925. |
 | `dnvp_flaggenlied.mp3` | Stolz weht die Flagge Schwarz-Weiß-Rot | [MARSCHLIEDERKANAL (upload)](<https://www.youtube.com/watch?v=dAlnieWvF-4>) | Richard Thiele melody; recording date unconfirmed. |
 | `dnvp_heil_dir.mp3` | Heil dir im Siegerkranz | [The Houndsworth (Wikimedia Commons upload)](<https://commons.wikimedia.org/wiki/File:Heil_dir_im_Siegerkranz_(Historische_Aufnahme_Oktober_1901).oga>) | Dated October 1901 on the file page. |
 | `ohl_preussens_gloria.mp3` | Preußens Gloria | [ODF Mediathek 收录的进行曲版本](<https://www.odfinfo.de/Div/Lieder/Preussens-Gloria.htm>) | 同曲目备用录音，已上传。 |
 | `crisis_kameraden.mp3` | Ich hatt' einen Kameraden | [ODF Mediathek 收录的传统版本](<https://www.odfinfo.de/Div/Lieder/ich-hatt-einen-Kameraden.htm>) | 同曲目备用录音，已上传。 |
-| `weimar_berlin.mp3` | That Naughty Walz (Der eigensinnige Walzer) | [Kapellmeister Stern and the Hotel Adlon ensemble; Nielsens musik museum (upload)](<https://www.youtube.com/watch?v=WlCcr5WYQUY>) | Instrumental salon waltz. Polyphon 2-27082, Berlin 1920 per the uploader. |
+| `weimar_berlin.mp3` | That Naughty Walz (Der eigensinnige Walzer) | [VOX-Tanz-Orchester 同曲唱片，约 1922 年，抑制尖峰并统一响度](<https://archive.org/details/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b>) | 同曲目备用录音，已上传。 |
