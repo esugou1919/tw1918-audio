@@ -1,6 +1,6 @@
 # 德国十一月革命互动项目配乐
 
-已上传并通过转码检查的曲目共 9 / 17 首。下表记录录音版本和来源。
+已上传并通过转码检查的曲目共 11 / 17 首。下表记录录音版本和来源。
 
 成品为 MP3、128 kbps、44.1 kHz、双声道，响度目标为 −16 LUFS。
 来源链接用于标明录音版本。具体录音的分发权限以权利人授权为准。
@@ -21,6 +21,6 @@
 | `zentrum_grosser_gott.mp3` | Großer Gott, wir loben dich | [Manhattan Quartet; Internet Archive](<https://archive.org/details/78_grosser-gott-wir-loben-dich-holy-god-we-praise-thy-name_manhattan-quartet-john_gbia0180296b>) | Edison 57021-R, 1925. |
 | `dnvp_flaggenlied.mp3` | Stolz weht die Flagge Schwarz-Weiß-Rot | [MARSCHLIEDERKANAL (upload)](<https://www.youtube.com/watch?v=dAlnieWvF-4>) | Richard Thiele melody; recording date unconfirmed. |
 | `dnvp_heil_dir.mp3` | Heil dir im Siegerkranz | [The Houndsworth (Wikimedia Commons upload)](<https://commons.wikimedia.org/wiki/File:Heil_dir_im_Siegerkranz_(Historische_Aufnahme_Oktober_1901).oga>) | Dated October 1901 on the file page. |
-| `ohl_preussens_gloria.mp3` | Preußens Gloria | [Musikkorps der Bundeswehr - UK e.V.](<https://www.youtube.com/watch?v=jt_d0pSfFZQ>) | Modern military band performance. |
-| `crisis_kameraden.mp3` | Ich hatt' einen Kameraden | [Hamburg radio orchestra wind players; Musikus (upload)](<https://www.youtube.com/watch?v=8sMAUDoZ1xg>) | Philips PH 4153 b, tentatively dated to the 1950s by the uploader. |
+| `ohl_preussens_gloria.mp3` | Preußens Gloria | [ODF Mediathek 收录的进行曲版本](<https://www.odfinfo.de/Div/Lieder/Preussens-Gloria.htm>) | 同曲目备用录音，已上传。 |
+| `crisis_kameraden.mp3` | Ich hatt' einen Kameraden | [ODF Mediathek 收录的传统版本](<https://www.odfinfo.de/Div/Lieder/ich-hatt-einen-Kameraden.htm>) | 同曲目备用录音，已上传。 |
 | `weimar_berlin.mp3` | That Naughty Walz (Der eigensinnige Walzer) | [Kapellmeister Stern and the Hotel Adlon ensemble; Nielsens musik museum (upload)](<https://www.youtube.com/watch?v=WlCcr5WYQUY>) | Instrumental salon waltz. Polyphon 2-27082, Berlin 1920 per the uploader. |
