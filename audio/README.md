@@ -1,6 +1,6 @@
 # 德国十一月革命互动项目配乐
 
-已上传并通过转码检查的曲目共 11 / 17 首。下表记录录音版本和来源。
+已上传并通过转码检查的曲目共 12 / 17 首。下表记录录音版本和来源。
 
 成品为 MP3、128 kbps、44.1 kHz、双声道，响度目标为 −16 LUFS。
 来源链接用于标明录音版本。具体录音的分发权限以权利人授权为准。
@@ -9,7 +9,7 @@
 | --- | --- | --- | --- |
 | `spd_brueder.mp3` | Brüder, zur Sonne, zur Freiheit | [PDA Bern 工人歌曲集](<https://pdabern.ch/themen/kultur/lieder/>) | 同曲目备用录音，已上传。 |
 | `spd_seit_an_seit.mp3` | Wann wir schreiten Seit' an Seit' | [Walther Engel 工人歌曲资料页](<https://walther-engel.de/lieder-saetze/wann-wir-schreiten-seit-an-seit-1-1914/>) | 同曲目备用录音，已上传。 |
-| `uspd_feind.mp3` | Der schlimmste Feind | [Ernst Busch; KIVUdAuB (upload)](<https://www.youtube.com/watch?v=osEgzmQkeVc>) | Tucholsky text first printed in 1926; Eisler setting catalogued in 1959. |
+| `uspd_feind.mp3` | Der schlimmste Feind | [Ernst Busch，《Merkt ihr nischt》专辑第 13 轨](<https://zerosounds.blogspot.com/2017/08/ernst-busch-merkt-ihr-nischt-ernst.html>) | 同曲目备用录音，已上传。 |
 | `kpd_kampf.mp3` | Auf, auf zum Kampf! | [PDA Bern 工人歌曲集](<https://pdabern.ch/themen/kultur/lieder/>) | 同曲目备用录音，已上传。 |
 | `kpd_internationale.mp3` | Die Internationale (German) | [Choir, unidentified by Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Internationale-de.ogg>) | The Commons public-domain note covers the melody; recording rights are unspecified. |
 | `freikorps_voran.mp3` | Freikorps Voran Marschversion | [Karl Sternau](<https://www.youtube.com/watch?v=aNMtFyrweEM>) | 2023 release, ℗ Karl Sternau. Period circulation is unverified. |
