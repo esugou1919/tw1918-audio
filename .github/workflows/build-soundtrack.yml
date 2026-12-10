@@ -26,8 +26,8 @@ jobs:
       - name: Download and verify each track
         run: |
           python3 -u - <<'PY'
-          TRACKS = [{"file":"spd_brueder.mp3","page":"https://www.youtube.com/watch?v=MAgWBPn-yB4","media":"","ext":""},{"file":"spd_seit_an_seit.mp3","page":"https://www.youtube.com/watch?v=2u-Gx_3M1qg","media":"","ext":""},{"file":"uspd_feind.mp3","page":"https://www.youtube.com/watch?v=osEgzmQkeVc","media":"","ext":""},{"file":"kpd_kampf.mp3","page":"https://www.youtube.com/watch?v=HIiMW3ths5U","media":"","ext":""},{"file":"kpd_internationale.mp3","page":"https://commons.wikimedia.org/wiki/File:Internationale-de.ogg","media":"https://upload.wikimedia.org/wikipedia/commons/4/43/Internationale-de.ogg","ext":"ogg"},{"file":"freikorps_voran.mp3","page":"https://www.youtube.com/watch?v=aNMtFyrweEM","media":"","ext":""},{"file":"freikorps_turnei.mp3","page":"https://www.youtube.com/watch?v=nYD3_DuTEpw","media":"","ext":""},{"file":"ddp_freiheit.mp3","page":"https://www.youtube.com/watch?v=wvpgjcFDLU0","media":"","ext":""},{"file":"ddp_hecker.mp3","page":"https://www.youtube.com/watch?v=nAwRthnvOwU","media":"","ext":""},{"file":"dvp_hohenfriedberger.mp3","page":"https://archive.org/details/78_der-hohenfriedberger-marsch_groes-blas-orchester-carl-woitschach-friedrich-der-gro_gbia7023579b","media":"https://archive.org/download/78_der-hohenfriedberger-marsch_groes-blas-orchester-carl-woitschach-friedrich-der-gro_gbia7023579b/Der%20Hohenfriedberger%20Marsch%20-%20Gro%C3%9Fes%20Blas-Orchester.mp3","ext":"mp3"},{"file":"zentrum_glorie.mp3","page":"https://www.youtube.com/watch?v=RiD_m7AbVR4","media":"","ext":""},{"file":"zentrum_grosser_gott.mp3","page":"https://archive.org/details/78_grosser-gott-wir-loben-dich-holy-god-we-praise-thy-name_manhattan-quartet-john_gbia0180296b","media":"https://archive.org/download/78_grosser-gott-wir-loben-dich-holy-god-we-praise-thy-name_manhattan-quartet-john_gbia0180296b/GROSSER%20GOTT%2C%20WIR%20LOBEN%20DICH%21%20%28HOLY%20GO%20-%20MANHATTAN%20QUARTET.mp3","ext":"mp3"},{"file":"dnvp_flaggenlied.mp3","page":"https://www.youtube.com/watch?v=dAlnieWvF-4","media":"","ext":""},{"file":"dnvp_heil_dir.mp3","page":"https://commons.wikimedia.org/wiki/File:Heil_dir_im_Siegerkranz_(Historische_Aufnahme_Oktober_1901).oga","media":"https://upload.wikimedia.org/wikipedia/commons/c/ce/Heil_dir_im_Siegerkranz_%28Historische_Aufnahme_Oktober_1901%29.oga","ext":"oga"},{"file":"ohl_preussens_gloria.mp3","page":"https://www.youtube.com/watch?v=jt_d0pSfFZQ","media":"","ext":""},{"file":"crisis_kameraden.mp3","page":"https://www.youtube.com/watch?v=8sMAUDoZ1xg","media":"","ext":""},{"file":"weimar_berlin.mp3","page":"https://www.youtube.com/watch?v=WlCcr5WYQUY","media":"","ext":""}]
-          import json, math, pathlib, re, shutil, subprocess, tempfile
+          TRACKS = [{"file":"spd_brueder.mp3","page":"https://pdabern.ch/themen/kultur/lieder/","media":"https://pdabern.ch/wp-content/uploads/2018/06/Brueder_zur_Sonne_zur_Freiheit.mp3","ext":"mp3","credit":"PDA Bern 工人歌曲集","min":0},{"file":"spd_seit_an_seit.mp3","page":"https://walther-engel.de/lieder-saetze/wann-wir-schreiten-seit-an-seit-1-1914/","media":"https://walther-engel.de/wp-content/uploads/2023/05/Wann-wir-schreiten-0462.mp3","ext":"mp3","credit":"Walther Engel 工人歌曲资料页","min":0},{"file":"kpd_kampf.mp3","page":"https://pdabern.ch/themen/kultur/lieder/","media":"https://pdabern.ch/wp-content/uploads/2018/06/Auf_auf_zum_Kampf.mp3","ext":"mp3","credit":"PDA Bern 工人歌曲集","min":0},{"file":"freikorps_voran.mp3","page":"https://www.bilibili.com/video/BV1LF4m137W6/","media":"","ext":"","credit":"Karl Sternau 演唱，哔哩哔哩转载","min":0},{"file":"freikorps_turnei.mp3","page":"https://old.bitchute.com/video/31cZKCh44zYV/","media":"","ext":"","credit":"Dicker Hund 的 BitChute 上传版","min":0},{"file":"ddp_freiheit.mp3","page":"https://www.deutschland-lese.de/streifzuege/lieder/freiheitslieder/freiheit-die-ich-meine/","media":"https://www.deutschland-lese.de/media/freiheit__die_ich_meine_-_audio.mp3","ext":"mp3","credit":"Deutschland-Lese 的歌曲录音","min":0},{"file":"ddp_hecker.mp3","page":"https://www.zum.de/Faecher/G/BW/Landeskunde/rhein/geschichte/1848/heckerzug01.htm","media":"https://www.zum.de/Faecher/G/BW/Landeskunde/sounds/ra/hecker.ra","ext":"ra","credit":"ZUM 德国地区史教育资料","min":70},{"file":"zentrum_glorie.mp3","page":"https://katholisch.de/video/15716-gotteslobvideo-gl-478-ein-haus-voll-glorie-schauet","media":"","ext":"","credit":"katholisch.de 的 Gotteslobvideo 录音","min":0},{"file":"ohl_preussens_gloria.mp3","page":"https://www.bilibili.com/video/BV15nyUBuEJh/","media":"","ext":"","credit":"Carl Woitschach 管乐团录音，转载标为 1932 年","min":0},{"file":"crisis_kameraden.mp3","page":"https://www.muxiv.com/originals/cmv6r1fe900dbpn6w69qjhav2","media":"","ext":"","credit":"Carl Schlegel，Library of Congress National Jukebox","min":0},{"file":"weimar_berlin.mp3","page":"https://archive.org/details/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b","media":"https://archive.org/download/78_der-eigensinnige-walzer_vox-tanz-orchester-sol-p-levy_gbia7040823b/Der%20eigensinnige%20Walzer%20-%20VOX-TANZ-ORCHESTER.mp3","ext":"mp3","credit":"VOX-Tanz-Orchester 同曲唱片，约 1922 年","min":0}]
+          import concurrent.futures, json, math, pathlib, re, shutil, subprocess, tempfile
           
           def run(*args):
               return subprocess.check_output([str(a) for a in args], stderr=subprocess.STDOUT, text=True)
@@ -91,16 +91,22 @@ jobs:
           
           out = pathlib.Path("verified-audio")
           out.mkdir()
-          for track in TRACKS:
+          def process(track):
               print("PROCESSING", track["file"], flush=True)
               try:
                   with tempfile.TemporaryDirectory() as tmp:
                       source = download(track, pathlib.Path(tmp))
+                      if track["min"] and float(probe(source)["format"]["duration"]) < track["min"]:
+                          raise ValueError("source is only an excerpt")
                       encode(source, out / track["file"], pathlib.Path(tmp))
+                      return track
               except subprocess.CalledProcessError as exc:
                   print(f"FAILED {track['file']}: " + "\n".join(exc.output.splitlines()[-6:]), flush=True)
               except (ValueError, KeyError, IndexError, AttributeError, OSError) as exc:
                   print(f"FAILED {track['file']}: {exc}", flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              used = [track for track in pool.map(process, TRACKS) if track]
+          (out / "sources.json").write_text(json.dumps(used, ensure_ascii=False), encoding="utf-8")
           PY
       - name: Publish verified tracks to main
         shell: bash
@@ -115,12 +121,20 @@ jobs:
           git switch --detach FETCH_HEAD
           cp -- "${verified[@]}" audio/
           python3 - <<'PY'
+          import json
           from pathlib import Path
           path = Path("audio/README.md")
           text = path.read_text(encoding="utf-8")
           count = len(list(path.parent.glob("*.mp3")))
           lines = text.splitlines()
           lines[2] = f"已上传并通过转码检查的曲目共 {count} / 17 首。下表记录录音版本和来源。"
+          for variant in json.loads(Path("verified-audio/sources.json").read_text(encoding="utf-8")):
+              prefix = "| " + chr(96) + variant["file"] + chr(96) + " |"
+              for i,line in enumerate(lines):
+                  if line.startswith(prefix):
+                      work = line.split("|")[2].strip()
+                      lines[i] = f"| {chr(96)}{variant['file']}{chr(96)} | {work} | [{variant['credit']}](<{variant['page']}>) | 同曲目备用录音，已上传。 |"
+                      break
           path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
           git add -- audio/*.mp3 audio/README.md
